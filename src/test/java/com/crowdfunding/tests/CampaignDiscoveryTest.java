@@ -3,17 +3,25 @@ package com.crowdfunding.tests;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.WebDriverWait;
 import org.testng.Assert;
 import org.testng.annotations.Test;
-
+import java.time.Duration;
 import java.util.List;
 
 public class CampaignDiscoveryTest extends BaseTest {
 
     @Test(priority = 1)
     public void verifyFeaturedCampaignsAndDonateNavigation() {
-        // TC03: Verify Featured Projects renders active campaigns and Donate Now navigates to /donate
-        signInTestUser("qa.discovery@example.com", "test1234");
+        WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(15));
+
+        driver.get(BASE_URL + "/user-login");
+        WebElement emailInput = wait.until(ExpectedConditions.visibilityOfElementLocated(By.id("mailid")));
+        emailInput.clear();
+        emailInput.sendKeys("qa.discovery@example.com");
+        driver.findElement(By.id("passcode")).sendKeys("test1234");
+        driver.findElement(By.id("auth-submit-btn")).click();
+        wait.until(ExpectedConditions.urlContains("/dashboard"));
 
         driver.get(BASE_URL + "/");
         wait.until(ExpectedConditions.visibilityOfElementLocated(By.id("featured-projects")));

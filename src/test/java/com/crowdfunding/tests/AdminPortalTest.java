@@ -3,20 +3,21 @@ package com.crowdfunding.tests;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.WebDriverWait;
 import org.testng.Assert;
 import org.testng.annotations.Test;
+import java.time.Duration;
 
 public class AdminPortalTest extends BaseTest {
 
     @Test(priority = 1)
     public void verifyAdminInvalidAndValidLoginFlow() {
-        // TC06: Verify invalid admin login error and valid admin dashboard access
+        WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(15));
         driver.get(BASE_URL + "/admin-login");
 
         WebElement userIdInput = wait.until(ExpectedConditions.visibilityOfElementLocated(By.id("admin-portal-userid")));
         WebElement passcodeInput = driver.findElement(By.id("admin-portal-passcode"));
 
-        // Invalid credentials check
         userIdInput.sendKeys("WRONG_ADMIN");
         passcodeInput.sendKeys("WRONG_PASS");
         driver.findElement(By.id("admin-submit-btn")).click();
@@ -27,7 +28,6 @@ public class AdminPortalTest extends BaseTest {
                 "Expected invalid admin credentials alert, got: " + errorMsg.getText()
         );
 
-        // Valid admin credentials check
         userIdInput.clear();
         userIdInput.sendKeys("ADMIN");
         passcodeInput.clear();

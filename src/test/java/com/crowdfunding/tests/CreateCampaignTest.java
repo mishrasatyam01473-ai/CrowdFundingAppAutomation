@@ -3,15 +3,24 @@ package com.crowdfunding.tests;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.WebDriverWait;
 import org.testng.Assert;
 import org.testng.annotations.Test;
+import java.time.Duration;
 
 public class CreateCampaignTest extends BaseTest {
 
     @Test(priority = 1)
     public void verifyCreateCampaignPendingApprovalFlow() {
-        // TC04: Create a new campaign and verify Pending Admin Approval confirmation
-        signInTestUser("qa.creator@example.com", "test1234");
+        WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(15));
+
+        driver.get(BASE_URL + "/user-login");
+        WebElement emailInput = wait.until(ExpectedConditions.visibilityOfElementLocated(By.id("mailid")));
+        emailInput.clear();
+        emailInput.sendKeys("qa.creator@example.com");
+        driver.findElement(By.id("passcode")).sendKeys("test1234");
+        driver.findElement(By.id("auth-submit-btn")).click();
+        wait.until(ExpectedConditions.urlContains("/dashboard"));
 
         driver.get(BASE_URL + "/create-programme");
         wait.until(ExpectedConditions.visibilityOfElementLocated(By.cssSelector("input[name='title']")))

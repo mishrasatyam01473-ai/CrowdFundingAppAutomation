@@ -3,15 +3,24 @@ package com.crowdfunding.tests;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.WebDriverWait;
 import org.testng.Assert;
 import org.testng.annotations.Test;
+import java.time.Duration;
 
 public class QueryFormValidationTest extends BaseTest {
 
     @Test(priority = 1)
     public void verifyQueryFormInvalidEmailAndValidSubmission() {
-        // TC05: Validate invalid email rejection and successful query submission with tracking ID
-        signInTestUser("qa.query@example.com", "test1234");
+        WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(15));
+
+        driver.get(BASE_URL + "/user-login");
+        WebElement loginEmail = wait.until(ExpectedConditions.visibilityOfElementLocated(By.id("mailid")));
+        loginEmail.clear();
+        loginEmail.sendKeys("qa.query@example.com");
+        driver.findElement(By.id("passcode")).sendKeys("test1234");
+        driver.findElement(By.id("auth-submit-btn")).click();
+        wait.until(ExpectedConditions.urlContains("/dashboard"));
 
         driver.get(BASE_URL + "/query-form");
         WebElement nameInput = wait.until(ExpectedConditions.visibilityOfElementLocated(By.id("query-name")));
@@ -29,7 +38,6 @@ public class QueryFormValidationTest extends BaseTest {
                 "Expected invalid email error, got: " + errorBanner.getText()
         );
 
-        // Fix email and submit valid query
         emailInput.clear();
         emailInput.sendKeys("qa.query@example.com");
         driver.findElement(By.cssSelector("button[type='submit']")).click();

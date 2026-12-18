@@ -3,14 +3,16 @@ package com.crowdfunding.tests;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.WebDriverWait;
 import org.testng.Assert;
 import org.testng.annotations.Test;
+import java.time.Duration;
 
 public class UserAuthAndHomeTest extends BaseTest {
 
     @Test(priority = 1)
     public void verifyUserSignUpAndHomeSections() {
-        // TC02: Register a new user via Sign Up tab, verify dashboard redirect & home page sections
+        WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(15));
         String uniqueEmail = "qa.user." + System.currentTimeMillis() + "@example.com";
 
         wait.until(ExpectedConditions.elementToBeClickable(By.id("signup-tab-btn"))).click();
@@ -23,7 +25,6 @@ public class UserAuthAndHomeTest extends BaseTest {
         wait.until(ExpectedConditions.urlContains("/dashboard"));
         Assert.assertTrue(driver.getCurrentUrl().contains("/dashboard"), "User should land on /dashboard after signup");
 
-        // Navigate to Home (/) and verify Hero, Featured Projects, and About sections
         driver.get(BASE_URL + "/");
         WebElement heroTitle = wait.until(ExpectedConditions.visibilityOfElementLocated(By.cssSelector(".hero-title")));
         Assert.assertEquals(heroTitle.getText().trim(), "Fund the Future.");
