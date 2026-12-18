@@ -1,0 +1,13 @@
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="CrowdFunding App Automation Suite">
+    <test name="CrowdFunding Website Regression Tests">
+        <classes>
+            <class name="com.crowdfunding.tests.LoginPageTest"/>
+            <class name="com.crowdfunding.tests.UserAuthAndHomeTest"/>
+            <class name="com.crowdfunding.tests.CampaignDiscoveryTest"/>
+            <class name="com.crowdfunding.tests.CreateCampaignTest"/>
+            <class name="com.crowdfunding.tests.QueryFormValidationTest"/>
+            <class name="com.crowdfunding.tests.AdminPortalTest"/>
+        </classes>
+    </test>
+</suite>
